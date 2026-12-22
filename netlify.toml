@@ -1,5 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
-  command = "npm run build"
+  # Local CLI deploys can start without an installed dependency tree.
+  command = "if [ ! -x node_modules/.bin/vite ]; then npm ci --include=dev; fi && npm run build"
   publish = "dist"
 
 [build.environment]
